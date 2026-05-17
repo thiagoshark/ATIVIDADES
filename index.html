@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>267+ Actividades de Comprensión Lectora y Producción de Textos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+    onload="this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" />
+  </noscript>
+
+  <!-- UTMify Pixel -->
+  <script>
+    window.pixelId = "SEU_PIXEL_ID";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+
+  <style>
+    :root {
+      --primary:      #4F6EF7;
+      --primary-dark: #3A55D4;
+      --cta:          #FFD600;
+      --cta-dark:     #E6C000;
+      --green:        #22C55E;
+      --bg:           #0B0D1A;
+      --card:         #13162B;
+      --card2:        #1A1E38;
+      --text:         #F1F3FF;
+      --muted:        #8B92B8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(79,110,247,.13) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(79,110,247,.09) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--primary);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+    .top-bar span { color: var(--cta); }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: rgba(79,110,247,.15);
+      margin: 36px 0;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: clamp(18px, 5vw, 22px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 18px 24px;
+      background: var(--cta);
+      color: #0B0D1A;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+      margin: 8px 0;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--cta-dark); }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1.5px solid rgba(139,146,184,.3);
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .2s, border-color .2s;
+      margin: 4px 0;
+    }
+    .btn-secondary:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+    /* ─── CAROUSEL ─── */
+    .carousel-wrap {
+      margin: 28px 0;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1.5px solid rgba(79,110,247,.25);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 30px rgba(79,110,247,.15); }
+      50%      { box-shadow: 0 0 60px rgba(79,110,247,.30); }
+    }
+
+    .carousel-track { display: flex; transition: transform .4s ease; }
+
+    .carousel-slide { min-width: 100%; position: relative; }
+    .carousel-slide img {
+      width: 100%; height: auto; display: block;
+      aspect-ratio: 4/3; object-fit: cover;
+    }
+
+    .carousel-progress {
+      position: absolute; bottom: 0; left: 0;
+      height: 3px; background: var(--cta);
+      animation: progressBar 2s linear infinite;
+    }
+    @keyframes progressBar { from { width: 0% } to { width: 100% } }
+
+    .carousel-arrows {
+      position: absolute; top: 50%; left: 0; right: 0;
+      transform: translateY(-50%);
+      display: flex; justify-content: space-between;
+      padding: 0 12px; pointer-events: none;
+    }
+    .carousel-arrow {
+      width: 36px; height: 36px;
+      background: rgba(0,0,0,.6);
+      border: none; border-radius: 50%;
+      color: #fff; font-size: 18px;
+      cursor: pointer; pointer-events: all;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .carousel-arrow:hover { background: rgba(79,110,247,.8); }
+
+    .carousel-dots {
+      display: flex; justify-content: center;
+      gap: 8px; padding: 12px 0 8px;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%; background: var(--muted);
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .carousel-dot.active { background: var(--primary); transform: scale(1.3); }
+
+    @media (max-width: 480px) { .carousel-arrows { display: none; } }
+
+    /* ─── HERO ─── */
+    .hero { padding: 40px 0 24px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(22px, 6vw, 30px);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: normal; color: var(--cta); }
+    .hero p { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+
+    .negatives { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; text-align: left; }
+    .neg-item {
+      display: flex; align-items: flex-start;
+      gap: 10px; font-size: 14px; color: var(--muted); line-height: 1.5;
+    }
+    .neg-item::before {
+      content: '✗'; color: #EF4444;
+      font-weight: 700; font-size: 15px; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ─── PAIN GRID ─── */
+    .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .pain-card {
+      background: var(--card);
+      border: 1px solid rgba(239,68,68,.2);
+      border-radius: 12px; padding: 16px;
+      font-size: 13px; line-height: 1.5;
+    }
+    .pain-card .pain-icon { font-size: 20px; margin-bottom: 8px; }
+    .pain-card strong { color: #EF4444; display: block; font-size: 13px; margin-bottom: 4px; }
+
+    /* ─── CHECK LIST ─── */
+    .check-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .check-item {
+      display: flex; align-items: flex-start;
+      gap: 12px; background: var(--card);
+      border-radius: 10px; padding: 14px;
+      font-size: 14px; line-height: 1.5;
+    }
+    .check-item::before {
+      content: '✓'; color: var(--green);
+      font-weight: 800; font-size: 16px;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ─── FEATURES GRID ─── */
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid rgba(79,110,247,.2);
+      border-radius: 12px; padding: 16px;
+      font-size: 13px; line-height: 1.5;
+    }
+    .feature-card .feat-icon { font-size: 22px; margin-bottom: 8px; }
+    .feature-card strong { color: var(--cta); display: block; font-size: 13px; margin-bottom: 4px; }
+
+    /* ─── CONTENT LIST ─── */
+    .content-list { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+    .content-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--card2); border-radius: 10px;
+      padding: 14px; font-size: 14px; line-height: 1.5;
+    }
+    .content-item .ci-icon { font-size: 20px; flex-shrink: 0; }
+    .content-item strong { display: block; font-weight: 700; margin-bottom: 2px; }
+    .content-item span { color: var(--muted); font-size: 13px; }
+
+    /* ─── BENEFITS ─── */
+    .benefits { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+    .benefit-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; }
+    .benefit-icon {
+      width: 32px; height: 32px;
+      background: var(--primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    /* ─── PRICE PROVOCATION ─── */
+    .price-provo {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1.5px solid rgba(255,214,0,.3);
+      border-radius: 16px; padding: 28px 24px;
+      text-align: center; margin: 28px 0;
+    }
+    .price-provo p { font-size: 18px; font-weight: 700; line-height: 1.5; margin-bottom: 4px; }
+    .price-provo .highlight { color: var(--cta); }
+    .price-provo small { color: var(--muted); font-size: 13px; }
+
+    /* ─── STEPS ─── */
+    .steps-row { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0; }
+    .step-card {
+      flex: 1; background: var(--card); border-radius: 12px;
+      padding: 20px 12px; text-align: center;
+      font-size: 12px; color: var(--muted);
+    }
+    .step-num {
+      width: 36px; height: 36px;
+      background: var(--primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px;
+      margin: 0 auto 10px;
+    }
+    .step-card strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+
+    /* ─── BONUSES ─── */
+    .bonuses { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+    .bonus-item {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card);
+      border: 1px solid rgba(255,214,0,.2);
+      border-radius: 12px; padding: 14px; font-size: 14px;
+    }
+    .bonus-badge {
+      background: var(--cta); color: #0B0D1A;
+      font-size: 10px; font-weight: 800;
+      padding: 3px 8px; border-radius: 20px; flex-shrink: 0;
+    }
+    .bonus-item strong { display: block; margin-bottom: 2px; }
+    .bonus-item small { color: var(--muted); font-size: 12px; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { display: flex; flex-direction: column; gap: 14px; margin: 20px 0; }
+    .testi-card {
+      background: var(--card); border-radius: 12px; padding: 18px;
+      font-size: 14px; line-height: 1.6;
+      border-left: 3px solid var(--primary);
+    }
+    .testi-card .stars { color: #FFD600; font-size: 13px; margin-bottom: 8px; }
+    .testi-card .testi-author { margin-top: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* ─── FAQ ─── */
+    .faq { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+    .faq-item {
+      background: var(--card); border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(79,110,247,.15);
+    }
+    .faq-btn {
+      width: 100%; background: none; border: none;
+      color: var(--text); font-family: 'Poppins', sans-serif;
+      font-weight: 600; font-size: 14px;
+      padding: 16px 18px; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .faq-arrow { flex-shrink: 0; transition: transform .3s; color: var(--primary); font-size: 18px; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-item.open .faq-body { max-height: 300px; }
+    .faq-body p { padding: 0 18px 16px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ─── OFFER CARDS ─── */
+    .offer-cards { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+    .offer-card {
+      background: var(--card);
+      border: 2px solid rgba(79,110,247,.2);
+      border-radius: 16px; padding: 24px;
+      cursor: pointer; position: relative;
+      transition: border-color .2s, transform .2s;
+    }
+    .offer-card.recommended { border-color: var(--cta); }
+    .offer-card:hover { transform: translateY(-2px); }
+
+    .offer-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--cta); color: #0B0D1A;
+      font-size: 11px; font-weight: 800;
+      padding: 4px 16px; border-radius: 20px; white-space: nowrap;
+    }
+    .offer-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+
+    .offer-price { margin: 12px 0; }
+    .offer-price .from { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .offer-price .to { font-size: 38px; font-weight: 800; color: var(--cta); line-height: 1; }
+    .offer-price .to sup { font-size: 18px; vertical-align: top; margin-top: 6px; }
+    .offer-price .to .cents { font-size: 24px; }
+
+    .offer-includes { list-style: none; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+    .offer-includes li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.5; }
+    .offer-includes li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ─── GUARANTEE ─── */
+    .guarantee {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1.5px solid rgba(34,197,94,.3);
+      border-radius: 16px; padding: 28px 24px;
+      text-align: center; margin: 28px 0;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .guarantee-icon { font-size: 48px; }
+    .guarantee h3 { font-size: 18px; font-weight: 800; color: var(--green); }
+    .guarantee p { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 400px; }
+
+    /* ─── SCARCITY ─── */
+    .scarcity { text-align: center; font-size: 13px; color: var(--muted); padding: 12px 0 40px; }
+    .scarcity span { color: #EF4444; font-weight: 700; }
+
+    /* ─── VSL ─── */
+    lite-vsl { display: block; width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"
+  style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+<!-- ══════════════════════════════════════
+     STEP 1 — Entrada
+══════════════════════════════════════ -->
+<div id="page-1" class="page active">
+  <div class="top-bar">
+    ⚡ Oferta especial · Solo por tiempo limitado · <span>$5.90</span>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>
+        <em>267+ actividades</em> de comprensión lectora<br />
+        y producción de textos<br />
+        — de 1° a 5° grado 📚
+      </h1>
+      <p>
+        Material listo para imprimir: textos con intención pedagógica que
+        vuelven el aprendizaje real y significativo para tus alumnos.
+      </p>
+
+      <div class="negatives">
+        <div class="neg-item">Sin perder horas buscando en Google sin encontrar nada útil</div>
+        <div class="neg-item">Sin adaptar actividades genéricas que no tienen nivel</div>
+        <div class="neg-item">Sin llegar el lunes sin material listo para tu clase</div>
+      </div>
+    </div>
+
+    <!-- CARRUSEL -->
+    <div class="carousel-wrap" id="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-1.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 1" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-2.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 2" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-3.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 3" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-4.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 4" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-5.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 5" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-6.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 6" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-7.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 7" />
+          <div class="carousel-progress"></div>
+        </div>
+        <div class="carousel-slide">
+          <img data-src="Imagens/slide-8.png"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+            alt="Vista previa 8" />
+          <div class="carousel-progress"></div>
+        </div>
+      </div>
+      <div class="carousel-arrows">
+        <button class="carousel-arrow" onclick="carouselMove(-1)">&#8249;</button>
+        <button class="carousel-arrow" onclick="carouselMove(1)">&#8250;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <button class="btn-primary" onclick="goTo(2)">Quiero mis actividades &rarr;</button>
+    <button class="btn-secondary" onclick="goTo(2)">Ver qu&eacute; est&aacute; incluido</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 2 — Prueba y Deseo
+══════════════════════════════════════ -->
+<div id="page-2" class="page">
+  <div class="wrap" style="padding-top:40px;">
+
+    <!-- DOLOR -->
+    <p class="section-title">&iquest;Por qu&eacute; encontrar buenas actividades se volvi&oacute; una pesadilla? 😩</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">🔍</div>
+        <strong>Google no ayuda</strong>
+        Textos gen&eacute;ricos sin contexto pedag&oacute;gico ni progresión de grado.
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📅</div>
+        <strong>Cada semana lo mismo</strong>
+        Sin material organizado, empez&aacute;s de cero cada lunes.
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📋</div>
+        <strong>Sin nivel adecuado</strong>
+        Actividades demasiado f&aacute;ciles para unos, imposibles para otros.
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">⏰</div>
+        <strong>Tu tiempo vale oro</strong>
+        Horas preparando material que deber&iacute;a estar listo en minutos.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PARA VOS -->
+    <p class="section-title">Este material fue hecho para vos si... ✅</p>
+    <div class="check-list">
+      <div class="check-item">Quer&eacute;s actividades de comprensi&oacute;n lectora listas para imprimir</div>
+      <div class="check-item">Necesit&aacute;s material con progresión pedag&oacute;gica real por grado</div>
+      <div class="check-item">Busc&aacute;s de 1° a 5° grado todo en un mismo lugar</div>
+      <div class="check-item">Quer&eacute;s recuperar tu tiempo sin bajar la calidad de tus clases</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- NO ES MATERIAL EXTRA -->
+    <p class="section-title">No es material extra. Es tu libertad de volver 🏖️</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">📥</div>
+        <strong>Acceso inmediato</strong>
+        267+ actividades disponibles en segundos, sin esperar.
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📖</div>
+        <strong>Textos con intenci&oacute;n</strong>
+        Cada texto tiene un prop&oacute;sito pedag&oacute;gico claro.
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🎓</div>
+        <strong>1° a 5° en un kit</strong>
+        Todo organizado por grado, sin saltar entre fuentes.
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🖨️</div>
+        <strong>Listo para imprimir</strong>
+        PDF editable. Imprim&iacute;s hoy y aplic&aacute;s ma&ntilde;ana.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- QUÉ TIENE -->
+    <p class="section-title">267 actividades esperándote 🎯</p>
+    <div class="content-list">
+      <div class="content-item">
+        <span class="ci-icon">📗</span>
+        <div>
+          <strong>1° grado</strong>
+          <span>Comprensi&oacute;n literal, vocabulario inicial y reconocimiento de personajes.</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <span class="ci-icon">📘</span>
+        <div>
+          <strong>2° grado</strong>
+          <span>Textos narrativos, identificaci&oacute;n de ideas principales y secuencia de eventos.</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <span class="ci-icon">📙</span>
+        <div>
+          <strong>3° grado</strong>
+          <span>Producci&oacute;n de textos descriptivos y comprensi&oacute;n inferencial b&aacute;sica.</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <span class="ci-icon">📕</span>
+        <div>
+          <strong>4° grado</strong>
+          <span>An&aacute;lisis de personajes, textos argumentativos y comprensi&oacute;n cr&iacute;tica.</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <span class="ci-icon">📓</span>
+        <div>
+          <strong>5° grado</strong>
+          <span>Producci&oacute;n de textos completos, estructura narrativa y reescritura.</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <span class="ci-icon">🎨</span>
+        <div>
+          <strong>Material visual</strong>
+          <span>Dise&ntilde;o pedag&oacute;gico limpio, pensado para el aula real.</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <span class="ci-icon">📄</span>
+        <div>
+          <strong>PDF editable</strong>
+          <span>Adapt&aacute;lo a tu grupo: nombre de la escuela, consignas propias y m&aacute;s.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BENEFICIOS -->
+    <p class="section-title">&iquest;Qu&eacute; pod&eacute;s hacer con esto? 💡</p>
+    <div class="benefits">
+      <div class="benefit-item">
+        <div class="benefit-icon">⚡</div>
+        <div><strong>Preparar tu clase en minutos</strong>, no en horas de b&uacute;squeda sin resultado.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">📊</div>
+        <div><strong>Aplicar actividades con progresión real</strong>, pensadas para cada etapa del a&ntilde;o escolar.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🎯</div>
+        <div><strong>Diferenciar por grado</strong> sin buscar en m&uacute;ltiples fuentes ni improvisar.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🏖️</div>
+        <div><strong>Recuperar tu tiempo libre</strong> sin descuidar la calidad pedag&oacute;gica de tus clases.</div>
+      </div>
+    </div>
+
+    <!-- PROVOCACIÓN DE PRECIO -->
+    <div class="price-provo">
+      <p>Si esto te ahorra <span class="highlight">3 horas por semana</span>&hellip;</p>
+      <p style="font-size:26px;">&iquest;<span class="highlight">$5.90</span> todav&iacute;a te parece caro?</p>
+      <small>Menos que un caf&eacute;. M&aacute;s de 267 actividades listas para ma&ntilde;ana.</small>
+    </div>
+
+    <button class="btn-primary" onclick="goTo(3)">Ver las opciones &rarr;</button>
+    <button class="btn-secondary" onclick="goTo(3)">Quiero ahora</button>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     STEP 3 — Cierre
+══════════════════════════════════════ -->
+<div id="page-3" class="page">
+  <div class="wrap" style="padding-top:40px;">
+
+    <!-- VSL -->
+    <p class="section-title" style="margin-bottom:16px;">Mir&aacute; c&oacute;mo funciona 🎬</p>
+    <lite-vsl id="SEU_ID_VSL" base="https://hostplayvideos.vercel.app" aspect="9/16"></lite-vsl>
+
+    <div class="divider"></div>
+
+    <!-- 3 PASOS -->
+    <p class="section-title">Tu clase lista en 3 pasos 🚀</p>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <strong>Compr&aacute;</strong>
+        Acceso en segundos
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <strong>Imprim&iacute;</strong>
+        PDF listo hoy
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <strong>Aplic&aacute;</strong>
+        En el aula ma&ntilde;ana
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BONOS -->
+    <p class="section-title">Quien compra lleva el doble 🎁</p>
+    <div class="bonuses">
+      <div class="bonus-item">
+        <span class="bonus-badge">BONO</span>
+        <div>
+          <strong>Gu&iacute;a de aplicaci&oacute;n por grado</strong>
+          <small>C&oacute;mo integrar las actividades en tu planificaci&oacute;n semanal sin esfuerzo.</small>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <span class="bonus-badge">BONO</span>
+        <div>
+          <strong>Pack visual extra (15 actividades)</strong>
+          <small>Actividades adicionales con recursos gr&aacute;ficos para los grados m&aacute;s peque&ntilde;os.</small>
+        </div>
+      </div>
+      <div class="bonus-item">
+        <span class="bonus-badge">BONO</span>
+        <div>
+          <strong>Banco de textos tem&aacute;ticos (30 textos)</strong>
+          <small>Textos organizados por tema para que armes tus propias actividades.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TESTIMONIOS -->
+    <p class="section-title">Lo que dicen las maestras 💬</p>
+    <div class="testimonials">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          "Llevaba a&ntilde;os buscando algo as&iacute;. Las actividades tienen una progresión real, tienen
+          intención pedag&oacute;gica y mis alumnos las disfrutaron desde el primer d&iacute;a.
+          El tiempo que me ahorr&eacute; es invaluable."
+        </p>
+        <div class="testi-author">— Mariana R., maestra de 3° grado</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          "No pod&iacute;a creer la calidad por ese precio. Las us&eacute; para los cinco grados
+          y not&eacute; la diferencia en c&oacute;mo los chicos responden. Las recomend&eacute; a toda
+          la sala de docentes."
+        </p>
+        <div class="testi-author">— Laura M., docente de primaria</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          "Material super completo. Me ahorra horas cada semana y el dise&ntilde;o es limpio,
+          f&aacute;cil de imprimir. Mis alumnos preguntan cu&aacute;ndo vuelve la actividad de textos."
+        </p>
+        <div class="testi-author">— Carolina V., 4° grado</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FAQ -->
+    <p class="section-title">Dudas frecuentes 🙋</p>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          &iquest;Necesito experiencia especial para usar este material?
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-body">
+          <p>No. El material viene organizado por grado y listo para imprimir.
+            No necesit&aacute;s adaptarlo ni tener conocimientos especiales.
+            Descarg&aacute;s, imprim&iacute;s y aplic&aacute;s.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          &iquest;Las actividades son de calidad real o gen&eacute;ricas?
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-body">
+          <p>Cada actividad fue elaborada con intenci&oacute;n pedag&oacute;gica.
+            No son textos sacados de Google. Tienen progresión por grado,
+            objetivos claros y est&aacute;n probadas en el aula.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          &iquest;Cu&aacute;nto tarda el acceso despu&eacute;s de comprar?
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-body">
+          <p>El acceso es inmediato. En segundos despu&eacute;s de confirmar el pago
+            ten&eacute;s el material disponible para descargar. Sin espera, sin env&iacute;o.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          &iquest;Funciona para el curr&iacute;culo de mi pa&iacute;s?
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-body">
+          <p>S&iacute;. Las actividades est&aacute;n basadas en habilidades lectoras universales para
+            primaria. Funcionan para cualquier curr&iacute;culo hispanohablante:
+            Argentina, M&eacute;xico, Colombia, Chile, Per&uacute; y m&aacute;s.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          &iquest;Necesito impresora especial o materiales caros?
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-body">
+          <p>No. Cualquier impresora est&aacute;ndar funciona. El PDF est&aacute; optimizado para
+            blanco y negro o color. Tambi&eacute;n pod&eacute;s proyectarlo si lo prefer&iacute;s.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          &iquest;Y si no me gusta o no lo uso?
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-body">
+          <p>Ten&eacute;s 7 d&iacute;as de garant&iacute;a total. Si por cualquier motivo no est&aacute;s
+            satisfecha, te devolvemos el 100% del dinero. Sin preguntas, sin demoras.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- OFERTA -->
+    <p class="section-title">Eleg&iacute; tu kit 🛒</p>
+    <div class="offer-cards">
+
+      <!-- KIT ESENCIAL -->
+      <div class="offer-card">
+        <h3>Kit Esencial</h3>
+        <div class="offer-price">
+          <div class="from">Antes $9.99</div>
+          <div class="to"><sup>$</sup>5<span class="cents">.90</span></div>
+        </div>
+        <ul class="offer-includes">
+          <li>267+ actividades de comprensi&oacute;n y producci&oacute;n de textos</li>
+          <li>Organizadas de 1° a 5° grado</li>
+          <li>PDF editable listo para imprimir</li>
+          <li>Acceso permanente</li>
+        </ul>
+        <a href="https://pay.kiwify.com/lkDj77e" class="btn-primary">Comenzar &rarr;</a>
+      </div>
+
+      <!-- KIT COMPLETO -->
+      <div class="offer-card recommended">
+        <div class="offer-badge">⭐ M&aacute;s popular</div>
+        <h3>Kit Completo</h3>
+        <div class="offer-price">
+          <div class="from">Antes $14.99</div>
+          <div class="to"><sup>$</sup>2<span class="cents">.99</span></div>
+        </div>
+        <ul class="offer-includes">
+          <li>Todo lo del Kit Esencial</li>
+          <li>Gu&iacute;a de aplicaci&oacute;n por grado</li>
+          <li>Pack visual extra (15 actividades)</li>
+          <li>Banco de textos tem&aacute;ticos (30 textos)</li>
+          <li>Acceso vitalicio + actualizaciones</li>
+        </ul>
+        <a href="https://pay.kiwify.com/lkDj77e" class="btn-primary">Garantizar mi kit &rarr;</a>
+      </div>
+    </div>
+
+    <!-- GARANTÍA -->
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <h3>Garant&iacute;a de 7 d&iacute;as</h3>
+      <p>El riesgo es todo nuestro. Si no qued&aacute;s satisfecha por cualquier motivo,
+        te devolvemos el 100% del dinero. Sin preguntas, sin demoras.</p>
+    </div>
+
+    <div class="scarcity">
+      <span>⚠️ Oferta exclusiva de esta p&aacute;gina.</span>
+      El precio puede cambiar en cualquier momento.
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ── NAVEGACIÓN ── */
+  function goTo(step) {
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById('page-' + step).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── CARRUSEL ── */
+  var carouselCurrent  = 0;
+  var carouselSlides   = document.querySelectorAll('.carousel-slide');
+  var carouselTotal    = carouselSlides.length;
+  var carouselInterval = null;
+
+  function carouselActivate(idx) {
+    if (idx < 0) idx = carouselTotal - 1;
+    if (idx >= carouselTotal) idx = 0;
+    carouselCurrent = idx;
+
+    // Lazy load actual + siguiente
+    [idx, (idx + 1) % carouselTotal].forEach(function(i) {
+      var img = carouselSlides[i].querySelector('img');
+      if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+    });
+
+    document.getElementById('carouselTrack').style.transform =
+      'translateX(-' + (idx * 100) + '%)';
+
+    document.querySelectorAll('.carousel-dot').forEach(function(d, i) {
+      d.classList.toggle('active', i === idx);
+    });
+  }
+
+  function carouselMove(dir) {
+    clearInterval(carouselInterval);
+    carouselActivate(carouselCurrent + dir);
+    startCarousel();
+  }
+
+  function startCarousel() {
+    carouselInterval = setInterval(function() {
+      carouselActivate(carouselCurrent + 1);
+    }, 2000);
+  }
+
+  // Dots
+  var dotsContainer = document.getElementById('carouselDots');
+  for (var i = 0; i < carouselTotal; i++) {
+    (function(idx) {
+      var d = document.createElement('div');
+      d.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+      d.onclick = function() { clearInterval(carouselInterval); carouselActivate(idx); startCarousel(); };
+      dotsContainer.appendChild(d);
+    })(i);
+  }
+
+  // Touch / swipe
+  var touchStartX = 0;
+  var carouselEl  = document.getElementById('carousel');
+  carouselEl.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; });
+  carouselEl.addEventListener('touchend',   function(e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) carouselMove(dx < 0 ? 1 : -1);
+  });
+
+  carouselActivate(0);
+  startCarousel();
+
+  /* ── FAQ ── */
+  function toggleFaq(btn) {
+    var item   = btn.parentElement;
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(fi) { fi.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── CONFETTI ── */
+  function launchConfetti() {
+    var canvas = document.getElementById('confetti-canvas');
+    canvas.style.display = 'block';
+    var ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    var colors = ['#4F6EF7','#FFD600','#22C55E','#F1F3FF','#EF4444'];
+    var pieces  = [];
+    for (var i = 0; i < 120; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -10,
+        r: Math.random() * 6 + 3,
+        d: Math.random() * 2 + 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5,
+        tiltSpeed: Math.random() * 0.1 + 0.05
+      });
+    }
+    var angle = 0;
+    var frame;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      angle += 0.01;
+      var done = true;
+      pieces.forEach(function(p) {
+        p.y += p.d;
+        p.tilt += p.tiltSpeed;
+        p.x += Math.sin(angle) * 0.5;
+        if (p.y < canvas.height) done = false;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      if (done) { canvas.style.display = 'none'; cancelAnimationFrame(frame); }
+      else { frame = requestAnimationFrame(draw); }
+    }
+    draw();
+  }
+</script>
+</body>
+</html>

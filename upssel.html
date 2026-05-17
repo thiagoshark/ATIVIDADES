@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espera — Oferta exclusiva para ti</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+    onload="this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" />
+  </noscript>
+
+  <style>
+    :root {
+      --primary:      #4F6EF7;
+      --primary-dark: #3A55D4;
+      --cta:          #FFD600;
+      --cta-dark:     #E6C000;
+      --green:        #22C55E;
+      --bg:           #0B0D1A;
+      --card:         #13162B;
+      --card2:        #1A1E38;
+      --text:         #F1F3FF;
+      --muted:        #8B92B8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(79,110,247,.13) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(79,110,247,.09) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: #EF4444;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      letter-spacing: .3px;
+    }
+    .top-bar span { color: var(--cta); }
+
+    /* HERO */
+    .hero {
+      padding: 36px 0 20px;
+      text-align: center;
+    }
+    .upsell-label {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 6vw, 30px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .hero h1 em { font-style: normal; color: var(--cta); }
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* PRODUCT IMAGE */
+    .product-img-wrap {
+      margin: 28px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1.5px solid rgba(79,110,247,.25);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 30px rgba(79,110,247,.15); }
+      50%      { box-shadow: 0 0 60px rgba(79,110,247,.30); }
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: rgba(79,110,247,.15);
+      margin: 32px 0;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: clamp(17px, 5vw, 21px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    /* CHECK LIST */
+    .check-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .check-item::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* FOR WHOM */
+    .for-list { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }
+    .for-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .for-item::before {
+      content: '📌';
+      flex-shrink: 0;
+    }
+
+    /* BADGES ROW */
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .badge {
+      background: var(--card2);
+      border: 1px solid rgba(79,110,247,.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+    .badge .badge-icon { font-size: 20px; display: block; margin-bottom: 6px; }
+
+    /* PRICE BOX */
+    .price-box {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 2px solid rgba(255,214,0,.4);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin: 28px 0;
+    }
+    .price-box .price-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+    .price-box .price-from {
+      font-size: 18px;
+      color: #EF4444;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .price-box .price-to {
+      font-size: 58px;
+      font-weight: 800;
+      color: var(--cta);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .price-box .price-to sup {
+      font-size: 24px;
+      vertical-align: top;
+      margin-top: 10px;
+    }
+    .price-box .price-to .cents { font-size: 32px; }
+    .price-box .price-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* BUTTONS */
+    .btn-yes {
+      display: block;
+      width: 100%;
+      padding: 20px 24px;
+      background: var(--cta);
+      color: #0B0D1A;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+      margin: 8px 0;
+      animation: pulseCta 2s ease-in-out infinite;
+    }
+    @keyframes pulseCta {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,214,0,.4); }
+      50%      { box-shadow: 0 0 0 12px rgba(255,214,0,0); }
+    }
+    .btn-yes:hover { transform: translateY(-2px); background: var(--cta-dark); }
+
+    .btn-no {
+      display: block;
+      width: 100%;
+      padding: 13px 24px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: underline;
+      margin: 4px 0 0;
+      opacity: .7;
+    }
+    .btn-no:hover { opacity: 1; }
+
+    /* GUARANTEE */
+    .guarantee {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1.5px solid rgba(34,197,94,.3);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: center;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .guarantee-icon { font-size: 40px; }
+    .guarantee h3 { font-size: 16px; font-weight: 800; color: var(--green); }
+    .guarantee p { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 400px; }
+
+    /* SCARCITY */
+    .scarcity {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 0 0;
+    }
+    .scarcity span { color: #EF4444; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  ⚡ <span>¡ESPERA!</span> Tenemos una oferta especial solo para ti — disponible por tiempo limitado
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="upsell-label">Oferta exclusiva — solo esta vez</div>
+    <h1>
+      Convierte el aprendizaje<br />
+      en una experiencia <em>divertida</em><br />
+      con Juegos Educativos 🎲
+    </h1>
+    <p>
+      Material didáctico en PDF listo para imprimir, diseñado para estimular
+      la lectura, la atención y el pensamiento lógico de forma dinámica y entretenida.
+    </p>
+  </div>
+
+  <!-- PRODUCT IMAGE -->
+  <div class="product-img-wrap">
+    <img src="imagens/MOCKUP.png" alt="Juegos Educativos para Niños — Mockup del producto" />
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- QUÉ INCLUYE -->
+  <p class="section-title">¿Qué está incluido? ✅</p>
+  <div class="check-list">
+    <div class="check-item">Sopa de letras temáticas</div>
+    <div class="check-item">Juegos de memoria</div>
+    <div class="check-item">Tarjetas educativas</div>
+    <div class="check-item">Retos de lógica y atención</div>
+    <div class="check-item">Actividades de comprensión lectora</div>
+    <div class="check-item">Material didáctico en PDF</div>
+    <div class="check-item">Fácil de aplicar y divertido para los niños</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PARA QUIÉN -->
+  <p class="section-title">Perfecto para 📌</p>
+  <div class="for-list">
+    <div class="for-item">Refuerzo escolar</div>
+    <div class="for-item">Profesores y docentes</div>
+    <div class="for-item">Actividades en clase</div>
+    <div class="for-item">Aprendizaje en casa</div>
+    <div class="for-item">Niños de educación primaria</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BADGES -->
+  <div class="badges-row">
+    <div class="badge">
+      <span class="badge-icon">💻</span>
+      Acceso inmediato
+    </div>
+    <div class="badge">
+      <span class="badge-icon">🖨️</span>
+      Listo para imprimir
+    </div>
+    <div class="badge">
+      <span class="badge-icon">♾️</span>
+      Uso ilimitado
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PRECIO -->
+  <div class="price-box">
+    <div class="price-label">Solo por esta página</div>
+    <div class="price-from">Antes $9.90</div>
+    <div class="price-to"><sup>$</sup>4<span class="cents">.90</span></div>
+    <div class="price-note">Pago único · Sin mensualidad · Acceso de por vida</div>
+  </div>
+
+  <!-- CTA -->
+  <a href="#checkout-juegos" class="btn-yes">
+    🎲 ¡Sí, quiero los Juegos Educativos! →
+  </a>
+
+  <div class="guarantee">
+    <div class="guarantee-icon">🛡️</div>
+    <h3>Garantía de 7 días</h3>
+    <p>Si no quedás satisfecha por cualquier motivo, te devolvemos el 100% del dinero. Sin preguntas, sin demoras.</p>
+  </div>
+
+  <div class="scarcity">
+    <span>⚠️ Oferta exclusiva de esta página.</span> El precio puede cambiar en cualquier momento.
+  </div>
+
+  <button class="btn-no" onclick="window.location.href='/'">
+    No gracias, no quiero los juegos educativos
+  </button>
+
+</div>
+
+</body>
+</html>
